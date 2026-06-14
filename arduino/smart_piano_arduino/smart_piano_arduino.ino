@@ -15,7 +15,7 @@ const int noteFreqs[8] = {
 };
 
 const int buzzerPin = 10;
-const bool USE_BUZZER = true;  // Set to false when you do not want sound.
+const bool USE_BUZZER = true;  // 소리를 끄고 싶으면 false로 바꾸면 됩니다.
 
 bool lastState[8] = {HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH};
 
