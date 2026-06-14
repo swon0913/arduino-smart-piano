@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+smart-piano/output/*.musicxml
+!smart-piano/output/.gitkeep
+
+.DS_Store
+Thumbs.db

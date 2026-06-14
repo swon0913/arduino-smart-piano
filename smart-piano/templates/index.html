@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스마트 피아노</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app">
+    <section class="header">
+      <div>
+        <p class="eyebrow">Arduino Smart Piano</p>
+        <h1>스마트 피아노 악보 생성</h1>
+      </div>
+      <div id="recordingBadge" class="badge">대기 중</div>
+    </section>
+
+    <section class="controls">
+      <button id="startBtn" type="button">녹음 시작</button>
+      <button id="stopBtn" type="button">녹음 종료</button>
+      <button id="resetBtn" type="button">초기화</button>
+      <button id="generateBtn" type="button">악보 생성</button>
+      <a id="downloadBtn" class="button-link" href="/download">다운로드</a>
+    </section>
+
+    <section class="status-grid">
+      <div class="status-box">
+        <span class="label">Arduino 상태</span>
+        <strong id="serialStatus">확인 중</strong>
+        <small id="serialMessage">연결 상태를 확인하고 있습니다.</small>
+      </div>
+      <div class="status-box">
+        <span class="label">악보 파일</span>
+        <strong id="scoreStatus">없음</strong>
+        <small>MusicXML 생성 여부</small>
+      </div>
+      <div class="status-box">
+        <span class="label">마지막 입력 음</span>
+        <strong id="lastNote">-</strong>
+      </div>
+      <div class="status-box">
+        <span class="label">입력된 음 개수</span>
+        <strong id="noteCount">0</strong>
+      </div>
+    </section>
+
+    <section class="notes-panel">
+      <div class="panel-title">
+        <h2>입력된 음 목록</h2>
+        <span id="message"></span>
+      </div>
+      <div id="notesList" class="notes-list empty">아직 입력된 음이 없습니다.</div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
